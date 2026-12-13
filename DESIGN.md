@@ -166,7 +166,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 
 ## 4. F0 — Fondasi (dikerjakan bersama, sebelum yang lain)
 
-- [~] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
+- [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
 - [ ] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
 - [ ] F0-3 (B) Komponen dasar web
 - [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
@@ -214,12 +214,12 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: F0-1 Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
-- Sudah: branch `dev-a` dan `dev-b` dibuat dari `main` (6b81d8d) dan sudah di-push; scaffold monorepo minimal dibuat (root `package.json` npm workspaces, `.gitignore`, `.env.example`, folder `apps/web/`, `apps/mobile/`, `packages/shared/`, `supabase/migrations/`, `supabase/functions/`); `npm install --package-lock-only` berhasil; `.dev-role` dan `.env` terverifikasi ter-ignore
-- Langkah berikutnya: buka PR `dev-b` ke `main` untuk F0-1, merge, lalu tandai F0-1 `[x]`; setelah itu Dev A mulai F0-2 dan Dev B lanjut F0-3
+- Tugas aktif: -
+- Sudah: F0-1 selesai dan ter-merge ke `main` lewat PR #1 (2026-12-14); monorepo npm workspaces, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` sudah ada
+- Langkah berikutnya: F0-3 komponen dasar web setelah `tokens.ts` F0-2 dari Dev A ter-merge, atau F0-4 tipe data bila F0-2 belum selesai
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah
 
-**Permintaan ke Dev A:** F0-2 dimulai setelah F0-1 ter-merge ke `main`, supaya struktur monorepo tidak bentrok.
+**Permintaan ke Dev A:** F0-1 sudah ter-merge ke `main`. Silakan mulai F0-2 di branch `dev-a` setelah merge `origin/main` terbaru ke `dev-a`.
 
 ### Urutan kerja
 
