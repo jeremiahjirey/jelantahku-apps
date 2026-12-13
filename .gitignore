@@ -1,0 +1,27 @@
+# Peran lokal agent, tidak ikut commit
+.dev-role
+
+# Environment: jangan commit nilai asli
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Expo
+.expo/
+dist/
+*.tsbuildinfo
+
+# Supabase lokal
+supabase/.temp/
+
+# Lain-lain
+coverage/
+npm-debug.log*
+.DS_Store

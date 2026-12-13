@@ -166,7 +166,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 
 ## 4. F0 — Fondasi (dikerjakan bersama, sebelum yang lain)
 
-- [ ] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
+- [~] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
 - [ ] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
 - [ ] F0-3 (B) Komponen dasar web
 - [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
@@ -198,7 +198,7 @@ Nama: _isi_ · Folder: `apps/mobile/` · Branch: `dev-a`
 
 ## 6. Dev B — Backend dan dashboard admin (web)
 
-Nama: _isi_ · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
+Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
 
 - [ ] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
 - [ ] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
@@ -214,12 +214,12 @@ Nama: _isi_ · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: -
-- Sudah: -
-- Langkah berikutnya: -
-- Masalah: -
+- Tugas aktif: F0-1 Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
+- Sudah: branch `dev-a` dan `dev-b` dibuat dari `main` (6b81d8d) dan sudah di-push; scaffold monorepo minimal dibuat (root `package.json` npm workspaces, `.gitignore`, `.env.example`, folder `apps/web/`, `apps/mobile/`, `packages/shared/`, `supabase/migrations/`, `supabase/functions/`); `npm install --package-lock-only` berhasil; `.dev-role` dan `.env` terverifikasi ter-ignore
+- Langkah berikutnya: buka PR `dev-b` ke `main` untuk F0-1, merge, lalu tandai F0-1 `[x]`; setelah itu Dev A mulai F0-2 dan Dev B lanjut F0-3
+- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah
 
-**Permintaan ke Dev A:** -
+**Permintaan ke Dev A:** F0-2 dimulai setelah F0-1 ter-merge ke `main`, supaya struktur monorepo tidak bentrok.
 
 ### Urutan kerja
 
