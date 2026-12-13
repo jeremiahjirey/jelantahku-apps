@@ -215,8 +215,8 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
 - Tugas aktif: F0-1 Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
-- Sudah: branch `dev-a` dan `dev-b` dibuat dari `main` (6b81d8d); package manager npm (npm workspaces); `.dev-role` lokal berisi B
-- Langkah berikutnya: scaffold monorepo minimal (root `package.json`, `.gitignore`, `.env.example`, folder `apps/web/` dan `supabase/`)
+- Sudah: branch `dev-a` dan `dev-b` dibuat dari `main` (6b81d8d) dan sudah di-push; scaffold monorepo minimal dibuat (root `package.json` npm workspaces, `.gitignore`, `.env.example`, folder `apps/web/`, `apps/mobile/`, `packages/shared/`, `supabase/migrations/`, `supabase/functions/`); `npm install --package-lock-only` berhasil; `.dev-role` dan `.env` terverifikasi ter-ignore
+- Langkah berikutnya: buka PR `dev-b` ke `main` untuk F0-1, merge, lalu tandai F0-1 `[x]`; setelah itu Dev A mulai F0-2 dan Dev B lanjut F0-3
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah
 
 **Permintaan ke Dev A:** F0-2 dimulai setelah F0-1 ter-merge ke `main`, supaya struktur monorepo tidak bentrok.
