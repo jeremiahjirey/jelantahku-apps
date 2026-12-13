@@ -1,0 +1,252 @@
+---
+name: JelantahKu
+colors:
+  primary: "#283F1C"      # Deep Green
+  background: "#FFFFFF"   # White
+  secondary: "#68EDCC"    # Seafoam
+  accent: "#FAA51A"       # Sunflower
+  surface: "#F4F6F3"
+  border: "#D5DCD1"
+  text-muted: "#55664D"
+  danger: "#B3261E"
+typography:
+  fontFamily: Plus Jakarta Sans
+  display: { size: 32, lineHeight: 40, weight: 700 }
+  title: { size: 22, lineHeight: 28, weight: 700 }
+  body: { size: 16, lineHeight: 24, weight: 400 }
+  label: { size: 14, lineHeight: 20, weight: 600 }
+  caption: { size: 12, lineHeight: 16, weight: 400 }
+spacing: [4, 8, 12, 16, 24, 32]
+rounded: { sm: 8, md: 12 }
+---
+
+# DESIGN.md — JelantahKu
+
+Sumber kebenaran untuk semua sesi agent, di akun Antigravity mana pun. Spesifikasi asal: "Aplikasi JelantahKu — Fitur dan Struktur Data". Simpan salinannya di `docs/spesifikasi.md`.
+
+## 0. Protokol agent (WAJIB)
+
+Riwayat chat tidak ikut pindah akun. Yang bisa diandalkan hanya isi repo. Limit bisa datang kapan saja, jadi **simpan progres sambil bekerja, bukan di akhir sesi**.
+
+### Saat memulai sesi
+1. Baca seluruh file ini.
+2. Baca `.dev-role` di root (isinya `A` atau `B`). Jika belum ada, tanyakan ke pengguna, buat file itu, dan pastikan masuk `.gitignore`.
+3. Jalankan `git status` dan `git log --oneline -10`. Jika ada perubahan belum di-commit, baca dulu; itu kemungkinan pekerjaan sesi yang terputus. Jangan dibuang.
+4. Jika bersih, `git pull` lalu `git merge origin/main`.
+5. Pilih tugas: tugas `[~]` di bagianmu. Jika tidak ada, tugas `[ ]` teratas yang ketergantungannya sudah `[x]`.
+6. Untuk tugas `[~]`, cocokkan catatannya dengan kode yang ada. Jika berbeda, percayai kode lalu perbaiki catatan.
+7. Laporkan ke pengguna: tugas apa, sudah sampai mana, langkah berikutnya. Baru mulai.
+
+### Saat bekerja
+1. Kerjakan **satu tugas** pada satu waktu.
+2. Sebelum menulis kode: ubah ke `[~]`, isi "Catatan lanjutan", commit.
+3. Setiap satu sub-langkah jalan (satu layar, satu fungsi, satu query): perbarui catatan, commit, push.
+4. Format commit: `[A-03] tambah layar catat setoran`. Pekerjaan setengah jadi diawali `wip`.
+
+### Status checklist
+- `[ ]` belum dikerjakan
+- `[~]` sedang dikerjakan
+- `[x]` selesai dan lolos "Definisi selesai"
+- `[!]` terhambat (tulis penyebabnya)
+
+### Definisi selesai
+Boleh `[x]` hanya jika semua ini benar:
+- Kriteria "Selesai jika" terpenuhi dan sudah dicoba dijalankan.
+- `npx tsc --noEmit` dan lint tanpa error.
+- Ada keadaan loading, kosong, dan gagal (untuk layar).
+- Warna, huruf, dan jarak memakai token, bukan angka/hex tulis langsung.
+- Sudah commit, push, dan di-merge ke `main`.
+
+Tulis tanggalnya: `[x] A-01 Login (2026-12-20)`. Jika tidak bisa diuji, biarkan `[~]` dan tulis apa yang belum diuji.
+
+### Larangan
+- Jangan mengubah bagian atau folder milik developer lain.
+- Jangan menambah tabel, kolom, status, atau library besar yang tidak ada di sini. Tanyakan dulu.
+- Jangan memutuskan sendiri isi "Keputusan terbuka" (bagian 7).
+- Jangan membuat fitur Fase 2 atau 3.
+- Jangan mencentang tugas hanya karena kodenya sudah ditulis.
+- Jangan commit `.env` atau `service_role` key.
+
+## 1. Produk dan lingkup
+
+JelantahKu mengumpulkan minyak jelantah lewat warung mitra. Penyetor menukar jelantah dengan sembako, admin mengambil jeriken bersegel, menimbang ulang, lalu membayar warung.
+
+Lingkup sekarang: **Fase 1** (pilot 3–5 warung), 18 fitur. Peran: mitra warung (mobile) dan admin (web). Penyetor belum punya akun; didaftarkan warung lewat nomor HP.
+
+Alur: cari/daftar penyetor → timbang dan tentukan mutu → tukar sembako → masuk jeriken → segel → admin ambil dan verifikasi → hitung hak warung → bayar.
+
+Status setoran: `dicatat` → `dalam_jeriken` → `diambil` → `terverifikasi`.
+
+## 2. Teknis
+
+Stack: Expo (Expo Router) untuk mobile, Next.js (App Router, Tailwind) untuk admin, Supabase (Postgres, Auth, Storage), TypeScript strict, Zod, npm workspaces.
+
+```
+apps/mobile/        -> Dev A
+apps/web/           -> Dev B
+supabase/           -> Dev B (migrations, functions, seed)
+packages/shared/    -> dibuat bersama di F0; setelah itu diubah Dev B atas kesepakatan
+docs/spesifikasi.md
+AGENTS.md
+DESIGN.md
+```
+
+### Versi terkunci
+Diisi saat F0. Setelah itu jangan upgrade tanpa kesepakatan berdua.
+- Node: _belum diisi_
+- Expo SDK: _belum diisi_
+- Next.js: _belum diisi_
+- supabase-js: _belum diisi_
+
+### Aturan kode
+- Nama tabel, kolom, dan enum persis seperti skema di spesifikasi.
+- File `kebab-case`, komponen `PascalCase`, variabel `camelCase`.
+- Teks UI Bahasa Indonesia.
+- Uang: integer rupiah. Liter: 2 desimal.
+- Nomor HP disimpan dalam format `+62...`; pakai satu fungsi `normalizePhone` di `packages/shared`.
+- Zona waktu `Asia/Jakarta`. `pickup_day`: 0 = Minggu.
+- Nilai uang dan saldo **hanya ditulis fungsi server**. Aplikasi boleh menampilkan perkiraan.
+- `depositor_ledger` dan `warung_ledger` tambah-saja. Koreksi lewat entri `penyesuaian` beserta alasan.
+- Perubahan database selalu lewat file migration baru.
+- Tarif dan harga disalin ke transaksi.
+
+### Kontrak fungsi server
+Dev A memakai data tiruan dengan bentuk ini sampai fungsi Dev B jadi.
+
+| Fungsi | Input | Output |
+| --- | --- | --- |
+| `find_depositor` | `p_phone` | `id, full_name, balance_rp, liters_this_week, weekly_limit_liters` atau null |
+| `record_deposit` | `p_client_uuid, p_phone, p_full_name, p_liters, p_grade, p_photo_path, p_items [{product_id, qty}]` | `deposit_id, value_rp, balance_rp` |
+| `seal_batch` | `p_batch_id, p_seal_no` | `batch_id, status` |
+| `finalize_pickup_line` | `p_pickup_line_id, p_liters_admin, p_liters_accepted, p_grade_final, p_note, p_photo_path` | `amount_rp, over_tolerance` |
+| `record_payment` | `p_warung_id, p_amount_rp, p_note` | `ledger_id` |
+
+- `record_deposit` mencari atau membuat penyetor dari nomor HP (agar jalan saat offline), memakai jeriken `terbuka` atau membuatnya, dan mengembalikan hasil yang sama jika `p_client_uuid` sudah ada.
+- Kode error: `LIMIT_EXCEEDED`, `INSUFFICIENT_VALUE`, `DUPLICATE_SEAL`, `FORBIDDEN`.
+- Foto: bucket privat `foto-setoran/{warung_id}/{client_uuid}.jpg` dan `foto-ambil/`.
+
+### Keamanan
+- RLS aktif di semua tabel, mengikuti matriks akses di spesifikasi.
+- Pencarian penyetor oleh mitra hanya lewat `find_depositor`; RLS saja tidak bisa membatasi "hanya nomor persis".
+- View `v_rekonsiliasi` dibuat dengan `security_invoker = true` agar tidak melewati RLS.
+- Fungsi `security definer` wajib memeriksa peran dan `warung_id` pemanggil.
+- Akun mitra dibuat di server Next.js; `service_role` tidak pernah dikirim ke klien.
+
+## 3. Sistem desain
+
+Karakter: jelas, cepat dipakai di warung, angka mudah dibaca.
+
+| Token | Hex | Dipakai untuk |
+| --- | --- | --- |
+| primary (Deep Green) | #283F1C | Teks utama, tombol utama, header, sidebar |
+| background (White) | #FFFFFF | Latar, teks di atas Deep Green |
+| secondary (Seafoam) | #68EDCC | Sukses, item terpilih, badge terverifikasi |
+| accent (Sunflower) | #FAA51A | Aksi penting tunggal, peringatan, menunggu sinyal |
+| surface | #F4F6F3 | Latar kartu dan baris tabel |
+| border | #D5DCD1 | Garis pemisah |
+| text-muted | #55664D | Teks keterangan |
+| danger | #B3261E | Ditolak, error, hapus |
+
+**Kontras:** di atas Seafoam dan Sunflower selalu pakai teks Deep Green. Jangan teks putih, dan jangan pakai kedua warna itu sebagai warna teks di latar putih.
+
+**Huruf:** Plus Jakarta Sans. Rupiah dan liter memakai angka tabular. Format `Rp4.500` dan `2,50 L`.
+
+**Komponen (nama sama di mobile dan web):**
+- `Button`: `primary` (hijau, teks putih), `accent` (kuning, teks hijau), `secondary` (garis hijau), `danger`. Tinggi mobile 52, web 40. Radius 8.
+- `Input`: label di atas, pesan error di bawah, radius 8.
+- `Card`: latar surface, radius 12, padding 16, tanpa bayangan.
+- `StatusBadge`: `dicatat` abu (border), `dalam_jeriken` Sunflower, `diambil` Deep Green, `terverifikasi` Seafoam, `ditolak` danger. Selalu ada teks, tidak hanya warna.
+- `MoneyText`, `LiterText`: satu-satunya cara menampilkan uang dan liter.
+- `EmptyState`, `ErrorState`: jelaskan keadaan dan tindakan berikutnya.
+
+**Mobile:** satu aksi utama per layar di bagian bawah, target sentuh minimal 48, angka hasil ditampilkan besar.
+**Web:** sidebar Deep Green, konten putih, tabel dengan filter di atasnya.
+
+Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
+
+## 4. F0 — Fondasi (dikerjakan bersama, sebelum yang lain)
+
+- [ ] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b`
+- [ ] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
+- [ ] F0-3 (B) Komponen dasar web
+- [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
+
+## 5. Dev A — Aplikasi mitra warung (mobile)
+
+Nama: _isi_ · Folder: `apps/mobile/` · Branch: `dev-a`
+
+- [ ] A-01 Login nomor HP dan kata sandi. Selesai jika: akun buatan admin bisa masuk, sesi bertahan setelah app ditutup. Butuh: B-01, B-05.
+- [ ] A-02 Daftar harga. Selesai jika: tarif per mutu yang berlaku dan sembako aktif tampil. Butuh: B-01.
+- [ ] A-03 Cari atau daftarkan penyetor. Selesai jika: nomor dinormalisasi, nomor sama tidak jadi dua penyetor. Butuh: B-03.
+- [ ] A-04 Catat setoran. Selesai jika: liter, mutu A/B/C, foto timbangan wajib; pilihan "ditolak" menampilkan alasan dan tidak menyimpan setoran. Butuh: B-03.
+- [ ] A-05 Hitung nilai otomatis. Selesai jika: nilai = liter × tarif berlaku, tanpa input manual, sama dengan hasil server. Butuh: A-02.
+- [ ] A-06 Tukar barang. Selesai jika: total barang tidak melebihi nilai setoran (sementara, sampai K4), sisa masuk saldo. Butuh: A-05.
+- [ ] A-07 Batas setoran mingguan. Selesai jika: peringatan muncul saat liter minggu ini melewati batas, sesuai K10. Butuh: A-03.
+- [ ] A-08 Jeriken dan segel. Selesai jika: isi jeriken aktif terlihat, bisa ditutup dengan nomor segel unik. Butuh: B-04.
+- [ ] A-09 Jadwal ambil. Selesai jika: tanggal berikutnya dan status jeriken tampil. Butuh: B-08.
+- [ ] A-10 Tagihan ke JelantahKu. Selesai jika: hak, pembayaran, dan sisa sama dengan `warung_ledger`. Butuh: B-04.
+- [ ] A-11 Mode tanpa sinyal. Selesai jika: setoran dan foto tersimpan di HP, terkirim otomatis, kirim ulang tidak menggandakan, yang ditolak server terlihat jelas. Butuh: A-04, A-06, K11.
+
+**Catatan lanjutan Dev A** (timpa, jangan menumpuk)
+- Tugas aktif: -
+- Sudah: -
+- Langkah berikutnya: -
+- Masalah: -
+
+**Permintaan ke Dev B:** -
+
+## 6. Dev B — Backend dan dashboard admin (web)
+
+Nama: _isi_ · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
+
+- [ ] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
+- [ ] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
+- [ ] B-03 `find_depositor`, `record_deposit`. Selesai jika: satu transaksi, idempoten, sesuai kontrak. Butuh: B-01.
+- [ ] B-04 `seal_batch`, `finalize_pickup_line`, `record_payment`. Selesai jika: ada tes untuk hitungan uang. Butuh: B-03, K1, K3, K9.
+- [ ] B-05 Kelola warung dan akun mitra. Selesai jika: tambah, nonaktifkan, atur hari ambil, buat akun. Butuh: B-01.
+- [ ] B-06 Kelola harga. Selesai jika: tarif dan produk punya tanggal berlaku atau status aktif, catatan lama tidak berubah. Butuh: B-01.
+- [ ] B-07 Login admin. Selesai jika: hanya peran `admin` yang bisa masuk dashboard. Butuh: B-01.
+- [ ] B-08 Jadwal dan rute ambil. Selesai jika: pilih warung per tanggal, daftar bisa dicetak. Butuh: B-05.
+- [ ] B-09 Input hasil ambil. Selesai jika: liter admin, mutu final, foto, catatan penolakan tersimpan. Butuh: B-04, B-08.
+- [ ] B-10 Rekonsiliasi. Selesai jika: selisih per warung dan periode, yang melewati toleransi ditandai. Butuh: B-09.
+- [ ] B-11 Pembayaran warung. Selesai jika: hak dihitung dari hasil verifikasi, pembayaran jadi entri negatif. Butuh: B-04, B-09.
+- [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
+
+**Catatan lanjutan Dev B** (timpa, jangan menumpuk)
+- Tugas aktif: -
+- Sudah: -
+- Langkah berikutnya: -
+- Masalah: -
+
+**Permintaan ke Dev A:** -
+
+### Urutan kerja
+
+| Tahap | Dev A | Dev B | Cek bersama |
+| --- | --- | --- | --- |
+| 1 | A-01, A-02 | B-01, B-02, B-05, B-06, B-07 | Admin buat akun, mitra bisa login |
+| 2 | A-03 s.d. A-07 | B-03 | Satu setoran tercatat utuh |
+| 3 | A-08 s.d. A-10 | B-04, B-08, B-09 | Segel sampai verifikasi |
+| 4 | A-11 | B-10, B-11, B-12 | Alur penuh, termasuk offline |
+
+Kedua developer boleh mulai tahap berikutnya dengan data tiruan, tetapi tugasnya belum `[x]` sebelum tersambung ke server.
+
+## 7. Keputusan terbuka (hanya manusia yang mengisi)
+
+Agent: jika tugas bergantung pada keputusan yang kosong, tanyakan ke pengguna. Angka sementara disimpan di database (`rates`, `app_settings`), tidak ditulis di kode.
+
+| No | Pertanyaan | Usulan / sementara | Keputusan |
+| --- | --- | --- | --- |
+| K1 | Siapa menanggung minyak ditolak atau selisih? | JelantahKu, dengan batas toleransi | |
+| K2 | Stok sembako milik warung atau titipan? | Milik warung (belum ada tabel stok) | |
+| K3 | Biaya jasa warung per liter? | Belum ada angka | |
+| K4 | Saldo penyetor bisa dipakai nanti atau diuangkan? | Disimpan saja di Fase 1 | |
+| K5 | Tarif per mutu? | A 4.500, B 4.000, C 3.500 (cek ke pembeli di Semarang) | |
+| K6 | Batas liter per minggu? | Belum ada angka | |
+| K7 | Login penyetor lewat apa? | Fase 2 | |
+| K8 | Jemput langsung untuk UMKM besar? | Di luar Fase 1 | |
+| K9 | Satu jeriken berisi mutu campur, tapi hasil ambil hanya punya satu `grade_final`. Bagaimana? | Satu jeriken per mutu (mengubah aturan jeriken aktif dan index di B-01) | |
+| K10 | Lewat batas mingguan: diperingatkan atau ditolak? | Spesifikasi menyebut keduanya | |
+| K11 | Setoran offline ditolak server, padahal sembako sudah diserahkan? | Masuk daftar tinjau admin (perlu tambahan data) | |
+| K12 | Biaya ambil untuk laporan dicatat di mana? | Belum ada kolom di skema | |
