@@ -167,7 +167,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 ## 4. F0 — Fondasi (dikerjakan bersama, sebelum yang lain)
 
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
-- [~] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
+- [x] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile (2026-12-14)
 - [ ] F0-3 (B) Komponen dasar web
 - [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
@@ -189,12 +189,13 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 - [ ] A-11 Mode tanpa sinyal. Selesai jika: setoran dan foto tersimpan di HP, terkirim otomatis, kirim ulang tidak menggandakan, yang ditolak server terlihat jelas. Butuh: A-04, A-06, K11.
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
-- Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens, scaffold Expo, huruf, lalu komponen dasar)
-- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); scaffold Expo SDK 58 ter-merge lewat PR #4 (`f46b3e7`); Plus Jakarta Sans 400/600/700 ter-merge lewat PR #5; delapan komponen dasar mobile selesai di `apps/mobile/src/components/` (`Button`, `Card`, `Input`, `StatusBadge`, `MoneyText`, `LiterText`, `EmptyState`, `ErrorState`) dan tampil di layar awal sebagai etalase sementara; terverifikasi `typecheck` dan `lint` root bersih serta export Android berhasil
-- Langkah berikutnya: PR komponen dasar mobile ke `main`; setelah ter-merge, tandai F0-2 `[x]`, lalu lanjut ke tugas Dev A berikutnya sesuai urutan kerja dan ketergantungan Dev B
+- Tugas aktif: -
+- Sudah: F0-2 selesai; `packages/shared/tokens.ts` ter-merge lewat PR #3, scaffold Expo SDK 58 lewat PR #4, Plus Jakarta Sans 400/600/700 lewat PR #5, dan delapan komponen dasar mobile (`Button`, `Card`, `Input`, `StatusBadge`, `MoneyText`, `LiterText`, `EmptyState`, `ErrorState`) lewat PR #6; terverifikasi `typecheck` dan `lint` root bersih serta export Android berhasil
+- Langkah berikutnya: menunggu F0-3 dan F0-4 dari Dev B serta F0-5 bersama; setelah itu Dev A mulai A-01 login dan A-02 daftar harga sesuai ketergantungan B-01/B-05
 - Masalah: penguncian versi formal menunggu F0-5; temuan `npm audit` (3 moderate) belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`; label badge dan validasi nomor HP di layar etalase hanya contoh, bukan aturan bisnis final
 
-**Permintaan ke Dev B:** -
+**Permintaan ke Dev B:** F0-2 sudah selesai dan ter-merge ke `main`. Token desain ada di `packages/shared/tokens.ts`. Silakan lanjut F0-3 komponen dasar web dan F0-4 tipe data/`normalizePhone`/skema Zod di branch `dev-b` setelah merge `origin/main` terbaru.
+
 
 ## 6. Dev B — Backend dan dashboard admin (web)
 
