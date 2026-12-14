@@ -189,10 +189,10 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 - [ ] A-11 Mode tanpa sinyal. Selesai jika: setoran dan foto tersimpan di HP, terkirim otomatis, kirim ulang tidak menggandakan, yang ditolak server terlihat jelas. Butuh: A-04, A-06, K11.
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
-- Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens dulu sebagai PR kecil)
-- Sudah: pindah peran ke Dev A; `.dev-role` lokal berisi A; `dev-a` fast-forward ke `main` a97d682 (F0-1 selesai); `packages/shared/tokens.ts` dibuat dari Bagian 3 dan terverifikasi lewat import Node, `typecheck`/`lint` root jalan
-- Langkah berikutnya: PR kecil `dev-a` ke `main` untuk tokens; setelah ter-merge, bahas scaffold Expo + huruf (SDK/versi) sebelum install, lalu komponen dasar mobile
-- Masalah: `apps/mobile/` belum ada scaffold Expo; SDK/versi belum dikunci (F0-5), dibahas sebelum install
+- Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens, scaffold Expo, huruf, lalu komponen dasar)
+- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); `apps/mobile/` memakai Expo SDK 58 (`expo` 58.1.3, Expo Router 58.1.0, React Native 0.88.2, React 19.3.0, TypeScript 6.0.3), layar awal memakai token shared, ESLint Expo terpasang; terverifikasi `typecheck` dan `lint` mobile bersih, Expo Doctor 20/20, export bundle Android berhasil
+- Langkah berikutnya: PR kecil scaffold Expo ke `main`; setelah ter-merge, pasang dan muat Plus Jakarta Sans 400/600/700, lalu buat komponen dasar mobile
+- Masalah: huruf dan komponen dasar belum dikerjakan; penguncian versi formal menunggu F0-5; temuan `npm audit` belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`
 
 **Permintaan ke Dev B:** -
 
