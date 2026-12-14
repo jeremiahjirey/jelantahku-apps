@@ -8,12 +8,14 @@ import {
   typography,
 } from '@jelantahku/shared/tokens';
 
+import { fontFamilies } from '@/theme/fonts';
+
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.eyebrow}>Aplikasi mitra warung</Text>
-      <Text style={styles.title}>JelantahKu</Text>
-      <Text style={styles.body}>
+    <Text style={styles.eyebrow}>Aplikasi mitra warung</Text>
+    <Text style={styles.title}>JelantahKu</Text>
+    <Text style={styles.body}>
         Catat setoran minyak jelantah, tukar sembako, dan kelola jeriken
         bersegel dari warung mitra.
       </Text>
@@ -38,21 +40,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   eyebrow: {
-    fontFamily: typography.fontFamily,
+    fontFamily: fontFamilies.semibold,
     fontSize: typography.label.size,
     lineHeight: typography.label.lineHeight,
     fontWeight: typography.label.weight,
     color: colors.primary,
   },
   title: {
-    fontFamily: typography.fontFamily,
+    fontFamily: fontFamilies.bold,
     fontSize: typography.display.size,
     lineHeight: typography.display.lineHeight,
     fontWeight: typography.display.weight,
     color: colors.primary,
   },
   body: {
-    fontFamily: typography.fontFamily,
+    fontFamily: fontFamilies.regular,
     fontSize: typography.body.size,
     lineHeight: typography.body.lineHeight,
     fontWeight: typography.body.weight,
@@ -67,14 +69,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   cardTitle: {
-    fontFamily: typography.fontFamily,
+    fontFamily: fontFamilies.semibold,
     fontSize: typography.label.size,
     lineHeight: typography.label.lineHeight,
     fontWeight: typography.label.weight,
     color: colors.primary,
   },
   cardBody: {
-    fontFamily: typography.fontFamily,
+    fontFamily: fontFamilies.regular,
     fontSize: typography.body.size,
     lineHeight: typography.body.lineHeight,
     fontWeight: typography.body.weight,
