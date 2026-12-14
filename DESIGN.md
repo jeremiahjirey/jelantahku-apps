@@ -167,14 +167,14 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 ## 4. F0 — Fondasi (dikerjakan bersama, sebelum yang lain)
 
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
-- [ ] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
+- [~] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile
 - [ ] F0-3 (B) Komponen dasar web
 - [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
 
 ## 5. Dev A — Aplikasi mitra warung (mobile)
 
-Nama: _isi_ · Folder: `apps/mobile/` · Branch: `dev-a`
+Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 - [ ] A-01 Login nomor HP dan kata sandi. Selesai jika: akun buatan admin bisa masuk, sesi bertahan setelah app ditutup. Butuh: B-01, B-05.
 - [ ] A-02 Daftar harga. Selesai jika: tarif per mutu yang berlaku dan sembako aktif tampil. Butuh: B-01.
@@ -189,10 +189,10 @@ Nama: _isi_ · Folder: `apps/mobile/` · Branch: `dev-a`
 - [ ] A-11 Mode tanpa sinyal. Selesai jika: setoran dan foto tersimpan di HP, terkirim otomatis, kirim ulang tidak menggandakan, yang ditolak server terlihat jelas. Butuh: A-04, A-06, K11.
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
-- Tugas aktif: -
-- Sudah: -
-- Langkah berikutnya: -
-- Masalah: -
+- Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens dulu sebagai PR kecil)
+- Sudah: pindah peran ke Dev A; `.dev-role` lokal berisi A; `dev-a` fast-forward ke `main` a97d682 (F0-1 selesai)
+- Langkah berikutnya: buat `packages/shared/tokens.ts` dari Bagian 3, verifikasi, lalu PR kecil ke `main`; scaffold Expo + huruf dan komponen dasar menyusul
+- Masalah: `apps/mobile/` belum ada scaffold Expo; SDK/versi belum dikunci (F0-5), dibahas sebelum install
 
 **Permintaan ke Dev B:** -
 
