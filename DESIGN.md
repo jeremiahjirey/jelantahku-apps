@@ -190,8 +190,8 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
 - Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens dulu sebagai PR kecil)
-- Sudah: pindah peran ke Dev A; `.dev-role` lokal berisi A; `dev-a` fast-forward ke `main` a97d682 (F0-1 selesai)
-- Langkah berikutnya: buat `packages/shared/tokens.ts` dari Bagian 3, verifikasi, lalu PR kecil ke `main`; scaffold Expo + huruf dan komponen dasar menyusul
+- Sudah: pindah peran ke Dev A; `.dev-role` lokal berisi A; `dev-a` fast-forward ke `main` a97d682 (F0-1 selesai); `packages/shared/tokens.ts` dibuat dari Bagian 3 dan terverifikasi lewat import Node, `typecheck`/`lint` root jalan
+- Langkah berikutnya: PR kecil `dev-a` ke `main` untuk tokens; setelah ter-merge, bahas scaffold Expo + huruf (SDK/versi) sebelum install, lalu komponen dasar mobile
 - Masalah: `apps/mobile/` belum ada scaffold Expo; SDK/versi belum dikunci (F0-5), dibahas sebelum install
 
 **Permintaan ke Dev B:** -
