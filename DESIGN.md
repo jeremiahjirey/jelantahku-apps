@@ -190,9 +190,9 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
 - Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens, scaffold Expo, huruf, lalu komponen dasar)
-- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); scaffold Expo SDK 58 ter-merge lewat PR #4 (`f46b3e7`); Plus Jakarta Sans 400/600/700 dimuat di root layout dengan splash ditahan sampai huruf siap atau gagal, nama family per bobot ada di `apps/mobile/src/theme/fonts.ts`; terverifikasi `typecheck` dan `lint` root bersih serta export Android hanya membundel tiga `.ttf` Plus Jakarta Sans yang dipakai
-- Langkah berikutnya: PR kecil huruf Plus Jakarta Sans ke `main`; setelah ter-merge, buat komponen dasar mobile (`Button`, `Input`, `Card`, `StatusBadge`, `MoneyText`, `LiterText`, `EmptyState`, `ErrorState`)
-- Masalah: komponen dasar belum dikerjakan; penguncian versi formal menunggu F0-5; temuan `npm audit` (3 moderate) belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`
+- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); scaffold Expo SDK 58 ter-merge lewat PR #4 (`f46b3e7`); Plus Jakarta Sans 400/600/700 ter-merge lewat PR #5; delapan komponen dasar mobile selesai di `apps/mobile/src/components/` (`Button`, `Card`, `Input`, `StatusBadge`, `MoneyText`, `LiterText`, `EmptyState`, `ErrorState`) dan tampil di layar awal sebagai etalase sementara; terverifikasi `typecheck` dan `lint` root bersih serta export Android berhasil
+- Langkah berikutnya: PR komponen dasar mobile ke `main`; setelah ter-merge, tandai F0-2 `[x]`, lalu lanjut ke tugas Dev A berikutnya sesuai urutan kerja dan ketergantungan Dev B
+- Masalah: penguncian versi formal menunggu F0-5; temuan `npm audit` (3 moderate) belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`; label badge dan validasi nomor HP di layar etalase hanya contoh, bukan aturan bisnis final
 
 **Permintaan ke Dev B:** -
 
