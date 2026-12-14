@@ -190,9 +190,9 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 **Catatan lanjutan Dev A** (timpa, jangan menumpuk)
 - Tugas aktif: F0-2 `tokens.ts`, huruf, komponen dasar mobile (dipecah: tokens, scaffold Expo, huruf, lalu komponen dasar)
-- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); `apps/mobile/` memakai Expo SDK 58 (`expo` 58.1.3, Expo Router 58.1.0, React Native 0.88.2, React 19.3.0, TypeScript 6.0.3), layar awal memakai token shared, ESLint Expo terpasang; terverifikasi `typecheck` dan `lint` mobile bersih, Expo Doctor 20/20, export bundle Android berhasil
-- Langkah berikutnya: PR kecil scaffold Expo ke `main`; setelah ter-merge, pasang dan muat Plus Jakarta Sans 400/600/700, lalu buat komponen dasar mobile
-- Masalah: huruf dan komponen dasar belum dikerjakan; penguncian versi formal menunggu F0-5; temuan `npm audit` belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`
+- Sudah: `packages/shared/tokens.ts` ter-merge ke `main` lewat PR #3 (`f1b257d`); scaffold Expo SDK 58 ter-merge lewat PR #4 (`f46b3e7`); Plus Jakarta Sans 400/600/700 dimuat di root layout dengan splash ditahan sampai huruf siap atau gagal, nama family per bobot ada di `apps/mobile/src/theme/fonts.ts`; terverifikasi `typecheck` dan `lint` root bersih serta export Android hanya membundel tiga `.ttf` Plus Jakarta Sans yang dipakai
+- Langkah berikutnya: PR kecil huruf Plus Jakarta Sans ke `main`; setelah ter-merge, buat komponen dasar mobile (`Button`, `Input`, `Card`, `StatusBadge`, `MoneyText`, `LiterText`, `EmptyState`, `ErrorState`)
+- Masalah: komponen dasar belum dikerjakan; penguncian versi formal menunggu F0-5; temuan `npm audit` (3 moderate) belum ditinjau satu per satu, jangan jalankan `npm audit fix --force`
 
 **Permintaan ke Dev B:** -
 
