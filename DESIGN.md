@@ -168,7 +168,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
 - [x] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile (2026-12-14)
-- [ ] F0-3 (B) Komponen dasar web
+- [~] F0-3 (B) Komponen dasar web
 - [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
 
@@ -215,12 +215,12 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: -
-- Sudah: F0-1 selesai dan ter-merge ke `main` lewat PR #1 (2026-12-14); monorepo npm workspaces, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` sudah ada
-- Langkah berikutnya: F0-3 komponen dasar web setelah `tokens.ts` F0-2 dari Dev A ter-merge, atau F0-4 tipe data bila F0-2 belum selesai
-- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah
+- Tugas aktif: F0-3 Komponen dasar web (dipecah: scaffold Next.js sebagai PR kecil, lalu font dan komponen dasar)
+- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; `dev-b` sudah diselaraskan dengan `origin/main` terbaru (`b2a5a0a`); `apps/web` masih hanya `.gitkeep`
+- Langkah berikutnya: putuskan opsi scaffold Next.js (versi, TypeScript, ESLint, Tailwind, App Router), scaffold tanpa install untuk diperiksa, lalu install dan verifikasi typecheck/lint/build
+- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu
 
-**Permintaan ke Dev A:** F0-1 sudah ter-merge ke `main`. Silakan mulai F0-2 di branch `dev-a` setelah merge `origin/main` terbaru ke `dev-a`.
+**Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
 
 ### Urutan kerja
 
