@@ -1,5 +1,20 @@
 {
   "name": "@jelantahku/shared",
   "version": "0.0.0",
-  "private": true
+  "private": true,
+  "exports": {
+    "./tokens": "./tokens.ts",
+    "./types": "./src/types.ts",
+    "./phone": "./src/phone.ts",
+    "./contracts": "./src/contracts.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
 }

@@ -168,8 +168,8 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
 - [x] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile (2026-12-14)
-- [~] F0-3 (B) Komponen dasar web
-- [ ] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- [x] F0-3 (B) Komponen dasar web (2026-12-20)
+- [~] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
 
 ## 5. Dev A — Aplikasi mitra warung (mobile)
@@ -215,10 +215,10 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: F0-3 Komponen dasar web (dipecah: scaffold Next.js sebagai PR kecil, lalu font dan komponen dasar)
-- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` selesai
-- Langkah berikutnya: PR penutup F0-3 dan merge; lalu F0-4 dan irisan Supabase presentasi (migration/seed, RLS admin, login admin, halaman admin nyata) untuk deadline pertengahan Januari
-- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli Rp4.500/L, upah mitra Rp1.500/L
+- Tugas aktif: F0-4 Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan F0-3 selesai dan ter-merge ke `main` lewat PR #9; komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` terverifikasi typecheck/lint/build bersih; tipe data bersama, `normalizePhone`, dan skema Zod kontrak fungsi di `packages/shared` selesai dan terverifikasi install/typecheck/lint/build bersih, termasuk script typecheck shared sendiri
+- Langkah berikutnya: PR F0-4 ke `main` dan merge; lalu B-01 migration/seed Supabase yang dijalankan Jeremiah dengan panduan, untuk deadline presentasi pertengahan Januari
+- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli rata Rp4.500/L untuk semua mutu dengan peraturan mutu ketat, upah mitra Rp1.500/L
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
 
