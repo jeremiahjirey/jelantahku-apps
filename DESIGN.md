@@ -169,7 +169,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
 - [x] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile (2026-12-14)
 - [x] F0-3 (B) Komponen dasar web (2026-12-20)
-- [~] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- [x] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi (2026-12-20)
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
 
 ## 5. Dev A — Aplikasi mitra warung (mobile)
@@ -201,7 +201,7 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
 
-- [ ] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
+- [~] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
 - [ ] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
 - [ ] B-03 `find_depositor`, `record_deposit`. Selesai jika: satu transaksi, idempoten, sesuai kontrak. Butuh: B-01.
 - [ ] B-04 `seal_batch`, `finalize_pickup_line`, `record_payment`. Selesai jika: ada tes untuk hitungan uang. Butuh: B-03, K1, K3, K9.
@@ -215,9 +215,10 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: F0-4 Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- Tugas aktif: B-01 Migration 13 tabel, enum, view, seed Supabase
+- Sudah: F0-4 selesai dan ter-merge ke `main` lewat PR #10; file migration B-01 dan seed awal dibuat di `supabase/migrations/` dan `supabase/seed.sql` (tarif rata Rp4.500/L semua mutu, upah mitra Rp1.500/L, jual ke PT Rp8.000/L; batas mingguan 20 L dan toleransi 5% masih asumsi demo menunggu keputusan K1/K10)
 - Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan F0-3 selesai dan ter-merge ke `main` lewat PR #9; komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` terverifikasi typecheck/lint/build bersih; tipe data bersama, `normalizePhone`, dan skema Zod kontrak fungsi di `packages/shared` selesai dan terverifikasi install/typecheck/lint/build bersih, termasuk script typecheck shared sendiri
-- Langkah berikutnya: PR F0-4 ke `main` dan merge; lalu B-01 migration/seed Supabase yang dijalankan Jeremiah dengan panduan, untuk deadline presentasi pertengahan Januari
+- Langkah berikutnya: Jeremiah menjalankan migration dan seed B-01 di proyek Supabase dengan panduan, lalu verifikasi 13 tabel; setelah itu B-02 RLS/bucket dan B-07 login admin, untuk deadline presentasi pertengahan Januari
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli rata Rp4.500/L untuk semua mutu dengan peraturan mutu ketat, upah mitra Rp1.500/L
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
