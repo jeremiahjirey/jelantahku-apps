@@ -34,11 +34,18 @@ function LoginForm() {
       return;
     }
 
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("role")
       .eq("id", data.user.id)
       .single();
+
+    if (profileError) {
+      await supabase.auth.signOut();
+      setLoading(false);
+      setError(`Profil tidak bisa dibaca: ${profileError.message}`);
+      return;
+    }
 
     if (!profile || profile.role !== "admin") {
       await supabase.auth.signOut();
