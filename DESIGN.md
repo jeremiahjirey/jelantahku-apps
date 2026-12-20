@@ -216,9 +216,9 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
 - Tugas aktif: F0-3 Komponen dasar web (dipecah: scaffold Next.js sebagai PR kecil, lalu font dan komponen dasar)
-- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; `dev-b` sudah diselaraskan dengan `origin/main` terbaru (`b2a5a0a`); `apps/web` masih hanya `.gitkeep`
-- Langkah berikutnya: putuskan opsi scaffold Next.js (versi, TypeScript, ESLint, Tailwind, App Router), scaffold tanpa install untuk diperiksa, lalu install dan verifikasi typecheck/lint/build
-- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu
+- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; `dev-b` sinkron bersih di `b2a5a0a` lalu penanda F0-3 ter-push (`b218a8c`); protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; `apps/web` masih hanya `.gitkeep`
+- Langkah berikutnya: scaffold Next.js F0-3 untuk irisan presentasi web admin tersambung Supabase asli (mobile sebagai mockup/roadmap); putuskan opsi scaffold (versi, TypeScript, ESLint, Tailwind, App Router), scaffold tanpa install untuk diperiksa, lalu install dan verifikasi typecheck/lint/build
+- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; tanggal, durasi, dan fokus penilaian presentasi belum diketahui
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
 
