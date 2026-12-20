@@ -5,13 +5,16 @@ const ringkasan = [
   { label: "Pembayaran tertunda", nilai: "—", keterangan: "Menunggu data Supabase" },
 ];
 
-export default function DashboardPage() {
+import { requireAdmin } from "@/lib/auth";
+
+export default async function DashboardPage() {
+  const admin = await requireAdmin();
   return (
     <main className="mx-auto w-full max-w-6xl p-8">
       <header>
         <h1 className="text-[32px] font-bold leading-10">Dashboard</h1>
         <p className="mt-2 text-base text-text-muted">
-          Ringkasan pengumpulan jelantah dari warung mitra.
+          Selamat datang, {admin.full_name}. Ringkasan pengumpulan jelantah dari warung mitra.
         </p>
       </header>
 
