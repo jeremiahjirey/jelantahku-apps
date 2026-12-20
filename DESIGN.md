@@ -216,9 +216,9 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
 - Tugas aktif: F0-3 Komponen dasar web (dipecah: scaffold Next.js sebagai PR kecil, lalu font dan komponen dasar)
-- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` selesai (TypeScript, ESLint, Tailwind, App Router, folder `src`, alias `@/*`), React/TypeScript diselaraskan dengan mobile, `@jelantahku/shared` tertaut, dan terverifikasi install root, typecheck, lint, serta build bersih
-- Langkah berikutnya: PR scaffold `dev-b` ke `main` dan merge; setelah itu font Plus Jakarta Sans, layout sidebar Deep Green, dan komponen dasar web
-- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; tanggal, durasi, dan fokus penilaian presentasi belum diketahui
+- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` selesai
+- Langkah berikutnya: PR penutup F0-3 dan merge; lalu F0-4 dan irisan Supabase presentasi (migration/seed, RLS admin, login admin, halaman admin nyata) untuk deadline pertengahan Januari
+- Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli Rp4.500/L, upah mitra Rp1.500/L
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
 
