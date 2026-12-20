@@ -216,8 +216,8 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
 - Tugas aktif: F0-3 Komponen dasar web (dipecah: scaffold Next.js sebagai PR kecil, lalu font dan komponen dasar)
-- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, dan halaman dashboard placeholder selesai
-- Langkah berikutnya: komponen dasar web (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase komponen, lalu PR penutup F0-3
+- Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan komponen dasar web Button/Card/Input selesai
+- Langkah berikutnya: komponen dasar web tersisa (StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase komponen, lalu PR penutup F0-3
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; tanggal, durasi, dan fokus penilaian presentasi belum diketahui
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
