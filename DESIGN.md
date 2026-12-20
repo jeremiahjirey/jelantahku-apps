@@ -169,7 +169,7 @@ Token ditulis sekali di `packages/shared/tokens.ts` lalu dipakai mobile dan web.
 - [x] F0-1 (B) Monorepo, `.gitignore`, `.env.example`, branch `dev-a` dan `dev-b` (2026-12-14)
 - [x] F0-2 (A) `tokens.ts`, huruf, komponen dasar mobile (2026-12-14)
 - [x] F0-3 (B) Komponen dasar web (2026-12-20)
-- [~] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- [x] F0-4 (B) Tipe data, `normalizePhone`, skema Zod kontrak fungsi (2026-12-20)
 - [ ] F0-5 (A+B) Isi "Versi terkunci" dan sepakati keputusan K1, K9, K10
 
 ## 5. Dev A — Aplikasi mitra warung (mobile)
@@ -201,13 +201,13 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
 
-- [ ] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
-- [ ] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
+- [x] B-01 Migration 13 tabel, enum, view, seed (2026-12-20) Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
+- [~] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
 - [ ] B-03 `find_depositor`, `record_deposit`. Selesai jika: satu transaksi, idempoten, sesuai kontrak. Butuh: B-01.
 - [ ] B-04 `seal_batch`, `finalize_pickup_line`, `record_payment`. Selesai jika: ada tes untuk hitungan uang. Butuh: B-03, K1, K3, K9.
-- [ ] B-05 Kelola warung dan akun mitra. Selesai jika: tambah, nonaktifkan, atur hari ambil, buat akun. Butuh: B-01.
+- [~] B-05 Kelola warung dan akun mitra. Selesai jika: tambah, nonaktifkan, atur hari ambil, buat akun. Butuh: B-01.
 - [ ] B-06 Kelola harga. Selesai jika: tarif dan produk punya tanggal berlaku atau status aktif, catatan lama tidak berubah. Butuh: B-01.
-- [ ] B-07 Login admin. Selesai jika: hanya peran `admin` yang bisa masuk dashboard. Butuh: B-01.
+- [x] B-07 Login admin (2026-12-20) Selesai jika: hanya peran `admin` yang bisa masuk dashboard. Butuh: B-01.
 - [ ] B-08 Jadwal dan rute ambil. Selesai jika: pilih warung per tanggal, daftar bisa dicetak. Butuh: B-05.
 - [ ] B-09 Input hasil ambil. Selesai jika: liter admin, mutu final, foto, catatan penolakan tersimpan. Butuh: B-04, B-08.
 - [ ] B-10 Rekonsiliasi. Selesai jika: selisih per warung dan periode, yang melewati toleransi ditandai. Butuh: B-09.
@@ -215,9 +215,10 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: F0-4 Tipe data, `normalizePhone`, skema Zod kontrak fungsi
+- Tugas aktif: B-05 Kelola warung dan akun mitra (B-02 menunggu uji dua warung setelah akun mitra ada)
+- Sudah: F0-4 selesai dan ter-merge ke `main` lewat PR #10; B-01 selesai: migration dan seed jalan di proyek Supabase asli dari kosong, data seed terverifikasi, dan indeks satu jeriken terbuka per warung terbukti menolak duplikat (tarif rata Rp4.500/L semua mutu, upah mitra Rp1.500/L, jual ke PT Rp8.000/L; batas mingguan 20 L dan toleransi 5% masih asumsi demo menunggu keputusan K1/K10); migration RLS dan bucket foto B-02 jalan di Supabase, kedua bucket privat (`public = false`); login admin web dibuat dengan Supabase SSR, dashboard dijaga peran `admin`; akun admin terdaftar di Supabase Auth dan profil, perbaikan grant tabel untuk peran `authenticated` jalan setelah query profil dari browser tertolak izin tabel; login admin terverifikasi masuk dashboard; halaman warung B-05 dibuat (tambah warung, hari ambil, aktif/nonaktif, buat akun mitra) dan angka dashboard dari Supabase; tambah warung dan hitungan warung aktif terverifikasi, grant `service_role` ditambah setelah insert profil mitra tertolak izin tabel
 - Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan F0-3 selesai dan ter-merge ke `main` lewat PR #9; komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` terverifikasi typecheck/lint/build bersih; tipe data bersama, `normalizePhone`, dan skema Zod kontrak fungsi di `packages/shared` selesai dan terverifikasi install/typecheck/lint/build bersih, termasuk script typecheck shared sendiri
-- Langkah berikutnya: PR F0-4 ke `main` dan merge; lalu B-01 migration/seed Supabase yang dijalankan Jeremiah dengan panduan, untuk deadline presentasi pertengahan Januari
+- Langkah berikutnya: Jeremiah mengisi `SUPABASE_SERVICE_ROLE_KEY` di `apps/web/.env.local`, menguji tambah warung dan buat akun mitra, lalu uji dua warung B-02; setelah itu B-06 harga dan B-08 jadwal ambil, untuk deadline presentasi pertengahan Januari
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli rata Rp4.500/L untuk semua mutu dengan peraturan mutu ketat, upah mitra Rp1.500/L
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
