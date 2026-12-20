@@ -201,8 +201,8 @@ Nama: Jeremiah · Folder: `apps/mobile/` · Branch: `dev-a`
 
 Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` · Branch: `dev-b`
 
-- [~] B-01 Migration 13 tabel, enum, view, seed. Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
-- [ ] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
+- [x] B-01 Migration 13 tabel, enum, view, seed (2026-12-20) Selesai jika: jalan di proyek Supabase percobaan dari kosong; hanya ada satu jeriken `terbuka` per warung (partial unique index). Butuh: F0-1.
+- [~] B-02 RLS dan bucket foto. Selesai jika: diuji dengan dua warung, mitra tidak bisa membaca data warung lain. Butuh: B-01.
 - [ ] B-03 `find_depositor`, `record_deposit`. Selesai jika: satu transaksi, idempoten, sesuai kontrak. Butuh: B-01.
 - [ ] B-04 `seal_batch`, `finalize_pickup_line`, `record_payment`. Selesai jika: ada tes untuk hitungan uang. Butuh: B-03, K1, K3, K9.
 - [ ] B-05 Kelola warung dan akun mitra. Selesai jika: tambah, nonaktifkan, atur hari ambil, buat akun. Butuh: B-01.
@@ -215,10 +215,10 @@ Nama: Jeremiah (sementara, merangkap Dev A) · Folder: `apps/web/`, `supabase/` 
 - [ ] B-12 Laporan. Selesai jika: liter terkumpul, tingkat penolakan, biaya ambil per liter, penyetor aktif. Butuh: B-09, K12.
 
 **Catatan lanjutan Dev B** (timpa, jangan menumpuk)
-- Tugas aktif: B-01 Migration 13 tabel, enum, view, seed Supabase
-- Sudah: F0-4 selesai dan ter-merge ke `main` lewat PR #10; file migration B-01 dan seed awal dibuat di `supabase/migrations/` dan `supabase/seed.sql` (tarif rata Rp4.500/L semua mutu, upah mitra Rp1.500/L, jual ke PT Rp8.000/L; batas mingguan 20 L dan toleransi 5% masih asumsi demo menunggu keputusan K1/K10)
+- Tugas aktif: B-02 RLS dan bucket foto
+- Sudah: F0-4 selesai dan ter-merge ke `main` lewat PR #10; B-01 selesai: migration dan seed jalan di proyek Supabase asli dari kosong, data seed terverifikasi, dan indeks satu jeriken terbuka per warung terbukti menolak duplikat (tarif rata Rp4.500/L semua mutu, upah mitra Rp1.500/L, jual ke PT Rp8.000/L; batas mingguan 20 L dan toleransi 5% masih asumsi demo menunggu keputusan K1/K10); migration RLS dan bucket foto B-02 dibuat
 - Sudah: F0-1 dan F0-2 selesai dan ter-merge ke `main`; protokol kolaborasi hybrid aktif dan tercatat di `AGENTS.md`; scaffold Next.js 16.5.1 di `apps/web` ter-merge lewat PR #8 dan terverifikasi install root, typecheck, lint, serta build bersih; font Plus Jakarta Sans, token warna di `globals.css`, root layout bahasa Indonesia, layout sidebar Deep Green, halaman dashboard placeholder, dan F0-3 selesai dan ter-merge ke `main` lewat PR #9; komponen dasar web lengkap (Button, Card, Input, StatusBadge, MoneyText, LiterText, EmptyState, ErrorState) dan halaman etalase `/komponen` terverifikasi typecheck/lint/build bersih; tipe data bersama, `normalizePhone`, dan skema Zod kontrak fungsi di `packages/shared` selesai dan terverifikasi install/typecheck/lint/build bersih, termasuk script typecheck shared sendiri
-- Langkah berikutnya: Jeremiah menjalankan migration dan seed B-01 di proyek Supabase dengan panduan, lalu verifikasi 13 tabel; setelah itu B-02 RLS/bucket dan B-07 login admin, untuk deadline presentasi pertengahan Januari
+- Langkah berikutnya: Jeremiah menjalankan migration RLS/bucket B-02 di Supabase, lalu uji dua warung; setelah itu B-07 login admin dan halaman warung, untuk deadline presentasi pertengahan Januari
 - Masalah: Dev B asli belum dihubungi; sementara Jeremiah merangkap Dev A dan Dev B dengan sesi terpisah; versi Next.js belum dikunci sampai F0-5, jadi versi hasil scaffold dicatat apa adanya dulu; deadline presentasi estimasi 10-15 Januari, durasi dan fokus penilaian belum diketahui; asumsi demo uang dari Jeremiah: jual ke PT Rp8.000/L, harga beli rata Rp4.500/L untuk semua mutu dengan peraturan mutu ketat, upah mitra Rp1.500/L
 
 **Permintaan ke Dev A:** F0-3 sedang dikerjakan Dev B. Dev A menunggu F0-5 bersama setelah F0-3/F0-4; A-01/A-02 tetap menunggu B-01/B-05.
