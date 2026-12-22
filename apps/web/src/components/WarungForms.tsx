@@ -129,7 +129,7 @@ export function BuatMitraForm({ warungId }: { warungId: string }) {
         name="password"
         type="password"
         required
-        helper="Minimal 8 karakter, sampaikan ke mitra secara langsung."
+        helperText="Minimal 8 karakter, sampaikan ke mitra secara langsung."
       />
       {error ? (
         <p role="alert" className="text-sm font-semibold text-danger">
