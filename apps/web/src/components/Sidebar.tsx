@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const menu = [
   { label: "Dashboard", href: "/" },
   { label: "Warung", href: "/warung" },
+  { label: "Harga", href: "/harga" },
   { label: "Jadwal Ambil", href: "/jadwal-ambil" },
   { label: "Verifikasi", href: "/verifikasi" },
   { label: "Pembayaran", href: "/pembayaran" },
@@ -35,6 +36,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch
               className={
                 aktif
                   ? "block rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
