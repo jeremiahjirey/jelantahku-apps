@@ -36,6 +36,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch
               className={
                 aktif
                   ? "block rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
