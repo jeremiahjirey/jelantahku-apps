@@ -170,7 +170,7 @@ export default async function JadwalAmbilPage() {
                               {batch?.seal_no ?? "-"}
                             </span>
                             <span className="font-semibold">
-                              <LiterText value={Number(line.liters_warung)} />
+                              <LiterText liters={Number(line.liters_warung)} />
                               {line.verified_at ? " · terverifikasi" : ""}
                             </span>
                           </li>
