@@ -22,7 +22,8 @@ export async function buatJadwal(formData: FormData): Promise<ActionResult> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
     return { error: "Tanggal jadwal wajib diisi." };
   }
-  const hari = new Date(`${tanggal}T00:00:00+07:00`).getUTCDay();
+  const [tahun, bulan, hariTanggal] = tanggal.split("-").map(Number);
+  const hari = new Date(Date.UTC(tahun, bulan - 1, hariTanggal)).getUTCDay();
 
   const { data: warungs, error: warungError } = await supabase
     .from("warungs")
