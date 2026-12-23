@@ -89,27 +89,11 @@ export async function verifikasiBarisAmbil(
     return { error: "Jeriken ini sudah terverifikasi sebelumnya." };
   }
 
-  // Foto hasil ambil wajib (keputusan Jeremiah 2026-12-23; bucket privat foto-ambil).
-  let photoPath: string | null = null;
-  const foto = formData.get("photo");
-  if (!(foto instanceof File) || foto.size === 0) {
+  // Foto wajib sudah diunggah langsung dari browser ke bucket privat
+  // foto-ambil (menghindari relay berkas besar lewat server action).
+  const photoPath = String(formData.get("photo_path") ?? "");
+  if (!photoPath.startsWith(`${lineId}/`)) {
     return { error: "Foto hasil ambil wajib diisi." };
-  }
-  {
-    if (!foto.type.startsWith("image/")) {
-      return { error: "Foto harus berupa berkas gambar." };
-    }
-    if (foto.size > 5 * 1024 * 1024) {
-      return { error: "Foto maksimal 5 MB." };
-    }
-    const ekstensi = foto.name.split(".").pop()?.toLowerCase() || "jpg";
-    photoPath = `${lineId}/${Date.now()}.${ekstensi}`;
-    const { error: uploadError } = await supabase.storage
-      .from("foto-ambil")
-      .upload(photoPath, foto, { contentType: foto.type });
-    if (uploadError) {
-      return { error: `Foto gagal diunggah: ${uploadError.message}` };
-    }
   }
 
   const { data: updated, error: updateError } = await supabase
@@ -143,8 +127,6 @@ export async function verifikasiBarisAmbil(
   }
 
   revalidatePath("/verifikasi");
-  revalidatePath("/jadwal-ambil");
-  revalidatePath("/");
   const selisih = Number((literAdmin - Number(line.liters_warung)).toFixed(2));
   return {
     error: null,

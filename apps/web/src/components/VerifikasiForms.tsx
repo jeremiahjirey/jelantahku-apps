@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
+import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/Input";
 import {
   verifikasiBarisAmbil,
@@ -24,9 +25,42 @@ export function VerifikasiForm({
     setLoading(true);
     setError(null);
     setPesan(null);
-    const result: ActionResult = await verifikasiBarisAmbil(
-      new FormData(event.currentTarget),
-    );
+
+    const formData = new FormData(event.currentTarget);
+    const foto = formData.get("photo");
+    if (!(foto instanceof File) || foto.size === 0) {
+      setLoading(false);
+      setError("Foto hasil ambil wajib diisi.");
+      return;
+    }
+    if (!foto.type.startsWith("image/")) {
+      setLoading(false);
+      setError("Foto harus berupa berkas gambar.");
+      return;
+    }
+    if (foto.size > 5 * 1024 * 1024) {
+      setLoading(false);
+      setError("Foto maksimal 5 MB.");
+      return;
+    }
+
+    // Unggah langsung browser -> Supabase Storage, bukan lewat server
+    // action, supaya simpan tidak lama untuk foto besar.
+    const ekstensi = foto.name.split(".").pop()?.toLowerCase() || "jpg";
+    const photoPath = `${pickupLineId}/${Date.now()}.${ekstensi}`;
+    const supabase = createClient();
+    const { error: uploadError } = await supabase.storage
+      .from("foto-ambil")
+      .upload(photoPath, foto, { contentType: foto.type });
+    if (uploadError) {
+      setLoading(false);
+      setError(`Foto gagal diunggah: ${uploadError.message}`);
+      return;
+    }
+
+    formData.delete("photo");
+    formData.set("photo_path", photoPath);
+    const result: ActionResult = await verifikasiBarisAmbil(formData);
     setLoading(false);
     if (result.error) {
       setError(result.error);
