@@ -4,7 +4,10 @@ import { Card } from "@/components/Card";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { LiterText } from "@/components/LiterText";
-import { VerifikasiForm } from "@/components/VerifikasiForms";
+import {
+  HitungHakForm,
+  VerifikasiForm,
+} from "@/components/VerifikasiForms";
 
 function formatTanggal(tanggal: string) {
   return new Date(`${tanggal}T00:00:00+07:00`).toLocaleDateString("id-ID", {
@@ -154,6 +157,7 @@ export default async function VerifikasiPage() {
                       {item.note ? (
                         <p className="mt-1 text-text-muted">Catatan: {item.note}</p>
                       ) : null}
+                      <HitungHakForm pickupLineId={item.id} />
                     </li>
                   );
                 })}
