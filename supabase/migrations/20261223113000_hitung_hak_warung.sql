@@ -42,18 +42,18 @@ begin
   select b.warung_id into v_warung_id from batches b where b.id = v_line.batch_id;
 
   -- Idempoten: sudah pernah dihitung, kembalikan total yang ada.
-  select coalesce(sum(amount_rp), 0)::integer into v_existing
-  from warung_ledger
-  where pickup_line_id = p_pickup_line_id
-    and type in ('klaim_setoran', 'fee_jasa', 'potongan_selisih');
+  select coalesce(sum(wl.amount_rp), 0)::integer into v_existing
+  from warung_ledger wl
+  where wl.pickup_line_id = p_pickup_line_id
+    and wl.type in ('klaim_setoran', 'fee_jasa', 'potongan_selisih');
   if exists (
-    select 1 from warung_ledger
-    where pickup_line_id = p_pickup_line_id and type = 'klaim_setoran'
+    select 1 from warung_ledger wl
+    where wl.pickup_line_id = p_pickup_line_id and wl.type = 'klaim_setoran'
   ) then
     return query select v_existing,
-      exists (select 1 from warung_ledger
-              where pickup_line_id = p_pickup_line_id
-                and type = 'potongan_selisih');
+      exists (select 1 from warung_ledger wl
+              where wl.pickup_line_id = p_pickup_line_id
+                and wl.type = 'potongan_selisih');
     return;
   end if;
 
