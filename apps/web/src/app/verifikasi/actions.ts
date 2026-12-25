@@ -133,3 +133,32 @@ export async function verifikasiBarisAmbil(
     pesan: `Terverifikasi: timbangan admin ${literAdmin.toLocaleString("id-ID")} L, diterima ${literDiterima.toLocaleString("id-ID")} L, mutu ${mutu}, selisih terhadap catatan warung ${selisih.toLocaleString("id-ID")} L.`,
   };
 }
+
+/**
+ * B-04: hitung hak warung dari baris terverifikasi lewat fungsi server
+ * hitung_hak_warung (migration 20261223113000). Uang hanya ditulis
+ * fungsi database, bukan klien.
+ */
+export async function hitungHakWarung(
+  formData: FormData,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const supabase = await createClient();
+  const lineId = String(formData.get("pickup_line_id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(lineId)) {
+    return { error: "Baris ambil tidak valid." };
+  }
+  const { data, error } = await supabase.rpc("hitung_hak_warung", {
+    p_pickup_line_id: lineId,
+  });
+  if (error) {
+    return { error: `Hak warung gagal dihitung: ${error.message}` };
+  }
+  const hasil = Array.isArray(data) ? data[0] : data;
+  const amount = Number(hasil?.amount_rp ?? 0);
+  revalidatePath("/verifikasi");
+  return {
+    error: null,
+    pesan: `Hak warung tercatat Rp${amount.toLocaleString("id-ID")}${hasil?.over_tolerance ? " (selisih melewati toleransi, ada potongan)" : ""}.`,
+  };
+}

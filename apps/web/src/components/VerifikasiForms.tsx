@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/Input";
 import {
+  hitungHakWarung,
   verifikasiBarisAmbil,
   type ActionResult,
 } from "@/app/verifikasi/actions";
@@ -129,6 +130,45 @@ export function VerifikasiForm({
       <Button type="submit" disabled={loading}>
         {loading ? "Menyimpan..." : "Simpan hasil ambil"}
       </Button>
+    </form>
+  );
+}
+
+export function HitungHakForm({ pickupLineId }: { pickupLineId: string }) {
+  const [error, setError] = useState<string | null>(null);
+  const [pesan, setPesan] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setError(null);
+    setPesan(null);
+    const result: ActionResult = await hitungHakWarung(
+      new FormData(event.currentTarget),
+    );
+    setLoading(false);
+    if (result.error) {
+      setError(result.error);
+    } else {
+      setPesan(result.pesan ?? "Hak warung tercatat.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-2">
+      <input type="hidden" name="pickup_line_id" value={pickupLineId} />
+      {error ? (
+        <p role="alert" className="text-sm font-semibold text-danger">
+          {error}
+        </p>
+      ) : null}
+      {pesan ? <p className="text-sm font-semibold">{pesan}</p> : null}
+      <div>
+        <Button type="submit" variant="secondary" disabled={loading}>
+          {loading ? "Menghitung..." : "Hitung hak warung"}
+        </Button>
+      </div>
     </form>
   );
 }
