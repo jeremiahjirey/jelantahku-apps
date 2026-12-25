@@ -62,7 +62,7 @@ begin
     return;
   end if;
 
-  select rate_per_liter_rp into v_rate
+  select value_per_liter_rp into v_rate
   from rates
   where grade = v_line.grade_final
     and effective_from <= (v_line.verified_at at time zone 'Asia/Jakarta')::date
