@@ -125,3 +125,30 @@ export async function buatJadwal(formData: FormData): Promise<ActionResult> {
     pesan: `Jadwal ${tanggal} dibuat dengan ${batchesBaru.length} jeriken.`,
   };
 }
+
+/** K12: catat biaya satu perjalanan ambil untuk laporan. */
+export async function catatBiayaAmbil(
+  formData: FormData,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const supabase = await createClient();
+  const pickupId = String(formData.get("pickup_id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(pickupId)) {
+    return { error: "Jadwal ambil tidak valid." };
+  }
+  const teks = String(formData.get("pickup_cost_rp") ?? "").replace(/[^0-9]/g, "");
+  const biaya = Number(teks);
+  if (!teks || !Number.isSafeInteger(biaya) || biaya < 0) {
+    return { error: "Biaya perjalanan wajib diisi dalam rupiah." };
+  }
+  const { error } = await supabase
+    .from("pickups")
+    .update({ pickup_cost_rp: biaya })
+    .eq("id", pickupId);
+  if (error) {
+    return { error: `Biaya perjalanan gagal disimpan: ${error.message}` };
+  }
+  revalidatePath("/jadwal-ambil");
+  revalidatePath("/laporan");
+  return { error: null, pesan: `Biaya perjalanan Rp${biaya.toLocaleString("id-ID")} tercatat.` };
+}
