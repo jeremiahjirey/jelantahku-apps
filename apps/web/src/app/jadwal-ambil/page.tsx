@@ -4,7 +4,11 @@ import { Card } from "@/components/Card";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { LiterText } from "@/components/LiterText";
-import { BuatJadwalForm, CetakButton } from "@/components/JadwalForms";
+import {
+  BiayaAmbilForm,
+  BuatJadwalForm,
+  CetakButton,
+} from "@/components/JadwalForms";
 
 const namaHari = [
   "Minggu",
@@ -48,7 +52,7 @@ export default async function JadwalAmbilPage() {
     supabase
       .from("pickups")
       .select(
-        "id, scheduled_on, status, pickup_lines(id, liters_warung, verified_at, batches(seal_no, warungs(name)))",
+        "id, scheduled_on, status, pickup_cost_rp, pickup_lines(id, liters_warung, verified_at, batches(seal_no, warungs(name)))",
       )
       .order("scheduled_on", { ascending: false })
       .limit(10),
@@ -177,6 +181,7 @@ export default async function JadwalAmbilPage() {
                         );
                       })}
                     </ul>
+                    <BiayaAmbilForm pickupId={pickup.id} biayaRp={pickup.pickup_cost_rp} />
                   </div>
                 ))}
               </div>
