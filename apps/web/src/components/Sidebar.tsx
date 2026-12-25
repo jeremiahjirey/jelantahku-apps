@@ -10,6 +10,7 @@ const menu = [
   { label: "Jadwal Ambil", href: "/jadwal-ambil" },
   { label: "Verifikasi", href: "/verifikasi" },
   { label: "Pembayaran", href: "/pembayaran" },
+  { label: "Rekonsiliasi", href: "/rekonsiliasi" },
   { label: "Laporan", href: "/laporan" },
 ];
 
